@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:MauiApp4"
+             x:Class="MauiApp4.MainPage">
+
+    <ContentPage.BindingContext>
+        <viewmodel:MainViewModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="20">
+
+        <!-- Entrada para nueva tarea -->
+        <Entry Placeholder="Nueva tarea"
+               Text="{Binding NewTaskName}" />
+
+        <Button Text="Agregar"
+                Command="{Binding AddTaskCommand}" />
+
+        <!-- Lista de tareas -->
+        <CollectionView ItemsSource="{Binding Tasks}"
+                        SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="10"
+                          ColumnDefinitions="Auto,*,Auto">
+
+                        <CheckBox IsChecked="{Binding IsCompleted}"
+                                  VerticalOptions="Center"/>
+
+                        <Label Grid.Column="1"
+                               Text="{Binding Name}"
+                               FontSize="16"
+                               VerticalOptions="Center"
+                               Margin="10,0,0,0">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label"
+                                             Binding="{Binding IsCompleted}"
+                                             Value="True">
+                                    <Setter Property="TextDecorations"
+                                            Value="Strikethrough"/>
+                                    <Setter Property="TextColor"
+                                            Value="Gray"/>
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+
+                        <Button Grid.Column="2"
+                                Text="🗑"
+                                Command="{Binding DeleteTaskCommand}"
+                                CommandParameter="{Binding .}"
+                                BackgroundColor="Transparent"/>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

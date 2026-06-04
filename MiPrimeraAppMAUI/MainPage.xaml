@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiPrimeraAppMAUI.MainPage"
+             BackgroundColor="WhiteSmoke">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="30,0">
+            <Label 
+                Text="Bienvenido a MAUI"
+                FontSize="32"
+                HorizontalOptions="Center"
+                TextColor="Blue" />
+
+            <Label 
+                Text="UNIVERSIDAD LIBRE SECCIONAL PEREIRA"
+                FontSize="18"
+                HorizontalOptions="Center"
+                TextColor="Black" />
+
+            <Label
+                Text="Universidad Libre - Facultad de Ingeniería"
+                FontSize="16"
+                HorizontalOptions="Center"
+                TextColor="Black" />
+
+            <Entry 
+                x:Name="nombreEntry"
+                Placeholder="Ingresa tu nombre"
+                Margin = "0.20 "
+                TextColor="Black"
+                PlaceholderColor="Black"/>
+
+            <Button
+                x:Name="saludarButton"
+                Text="Saludar"
+                Clicked="OnSaludarClicked"
+                BackgroundColor="Red"
+                TextColor="White" />
+
+            <Label
+                x:Name="mensajeLabel"
+                Text="Esperando saludo..."
+                FontSize="20"
+                HorizontalOptions="Center"
+                TextColor="Black"/>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
